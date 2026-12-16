@@ -9,6 +9,7 @@ import BanksAdmin from "./pages/admin/BanksAdmin";
 import LessonsAdmin from "./pages/admin/LessonsAdmin";
 import SubjectsAdmin from "./pages/admin/SubjectsAdmin";
 import TeamAdmin from './pages/admin/TeamAdmin';
+import OwnerUsageAdmin from './pages/admin/OwnerUsageAdmin';
 import ChatAdmin from './pages/admin/ChatAdmin';
 import FocusRoomsPage from './pages/FocusRoomsPage';
 import Layout from "./components/Layout";
@@ -70,6 +71,9 @@ export default function App() {
             <Route path="banks/:bankId" element={<BankEditor />} />
             <Route path="team" element={<OwnerGate />}>
               <Route index element={<TeamAdmin />} />
+            </Route>
+            <Route path="usage" element={<OwnerGate />}>
+              <Route index element={<OwnerUsageAdmin />} />
             </Route>
           </Route>
           <Route path="*" element={<NotFoundPage />} />

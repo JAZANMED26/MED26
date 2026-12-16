@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { isSupabaseConfigured, supabase } from "./supabase";
+import { startUsageTracking } from "./sessionTracking";
 
 export type Role = "owner" | "admin" | "student";
 
@@ -114,6 +115,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const { session, loading: sessionLoading, revision, roleRefresh, sessionError } = authState;
   const userId = session?.user.id ?? null;
+
+  useEffect(() => {
+    if (!userId) return undefined;
+    return startUsageTracking(userId);
+  }, [userId]);
 
   // Tag both the user and the auth revision. Signing out and back in as the same
   // user must never temporarily reuse the previous session's staff role.

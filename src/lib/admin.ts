@@ -61,6 +61,18 @@ export interface AdminProfile {
   role: Role;
 }
 
+export interface OwnerUsageRow {
+  userId: string;
+  fullName: string | null;
+  email: string | null;
+  role: Role;
+  registeredAt: string;
+  lastSeenAt: string | null;
+  weekSeconds: number;
+  monthSeconds: number;
+  totalSeconds: number;
+}
+
 export interface WriteResult {
   /** Storage paths that could not be removed. They are unreferenced and can be cleaned up later. */
   orphanedPdfs: string[];
@@ -454,6 +466,22 @@ export async function listProfiles(): Promise<AdminProfile[]> {
     email: r.email,
     fullName: r.full_name,
     role: r.role,
+  }));
+}
+
+export async function listOwnerUsage(): Promise<OwnerUsageRow[]> {
+  const { data, error } = await client().rpc('owner_usage_analytics');
+  if (error) throw error;
+  return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+    userId: String(r.user_id),
+    fullName: (r.full_name as string | null) ?? null,
+    email: (r.email as string | null) ?? null,
+    role: r.role as Role,
+    registeredAt: String(r.registered_at),
+    lastSeenAt: (r.last_seen_at as string | null) ?? null,
+    weekSeconds: Number(r.week_seconds ?? 0),
+    monthSeconds: Number(r.month_seconds ?? 0),
+    totalSeconds: Number(r.total_seconds ?? 0),
   }));
 }
 
