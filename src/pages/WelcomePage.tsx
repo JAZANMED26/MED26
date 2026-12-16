@@ -1,12 +1,10 @@
 import Button from '../components/Button';
-import Watermark from '../components/Watermark';
 import MedicalIcon from '../components/MedicalIcon';
 
 export default function WelcomePage() {
   return (
     <section className="landing relative isolate">
       <div className="relative">
-        <Watermark />
         <div className="hero-grid relative z-10 grid items-center gap-12 py-12 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:py-20">
           <div className="animate-fade-up">
             <p className="eyebrow mb-7 flex items-center gap-3"><span className="h-px w-8 bg-accent" />مساحةٌ لفهمٍ أعمق</p>
