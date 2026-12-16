@@ -73,12 +73,11 @@ export default function Layout() {
             className="flex items-center gap-3"
             aria-label="MED26 — الصفحة الرئيسية"
           >
-            <img
-              src={brandLogo}
-              alt="MED26 — Jazan University"
-              width="1850"
-              height="850"
-              className="brand-logo"
+            <span
+              className="brand-logo-mark"
+              role="img"
+              aria-label="MED26 — Jazan University"
+              style={{ WebkitMaskImage: `url(${brandLogo})`, maskImage: `url(${brandLogo})` }}
             />
             <span className="brand-wordmark">MED26</span>
             <span className="hidden text-sm text-muted sm:inline">

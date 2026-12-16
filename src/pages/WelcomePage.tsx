@@ -19,7 +19,10 @@ export default function WelcomePage() {
           </div>
           <div className="brand-space" aria-hidden="true">
             <div className="hero-logo-stage">
-              <img src={`${import.meta.env.BASE_URL}brand/med26-charcoal.png`} alt="" draggable={false} />
+              <span
+                className="hero-logo-mark"
+                style={{ WebkitMaskImage: `url(${import.meta.env.BASE_URL}brand/med26-charcoal.png)`, maskImage: `url(${import.meta.env.BASE_URL}brand/med26-charcoal.png)` }}
+              />
             </div>
           </div>
         </div>

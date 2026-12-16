@@ -123,7 +123,7 @@
 }
 .landing { overflow: clip; }
 .hero-title { max-width: 760px; font-size: clamp(2.4rem, 5vw, 5.4rem); line-height: 1.28; letter-spacing: -.045em; text-wrap: balance; }
-.brand-logo { display: block; width: 82px; height: auto; opacity: 1; filter: brightness(0) saturate(100%) invert(15%) sepia(65%) saturate(3200%) hue-rotate(322deg) brightness(82%) contrast(122%) drop-shadow(0 8px 14px rgb(var(--accent) / .24)) !important; animation: header-logo-float 5.5s ease-in-out infinite; }
+.brand-logo-mark { display: block; width: 82px; height: 38px; flex: 0 0 auto; background: rgb(var(--accent)); -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain; filter: drop-shadow(0 8px 14px rgb(var(--accent) / .24)); animation: header-logo-float 5.5s ease-in-out infinite; }
 .brand-wordmark { color: rgb(var(--accent)); font-size: .78rem; font-weight: 900; letter-spacing: .16em; text-shadow: 0 0 18px rgb(var(--accent) / .22); animation: header-logo-float 5.5s ease-in-out -1.5s infinite; }
 .brand-backdrop { overflow: hidden; z-index: 0; }
   .brand-light { position: absolute; width: 75%; height: 75%; inset-inline-end: -12%; top: -2%; background: radial-gradient(ellipse, rgb(var(--accent) / .13), transparent 68%); filter: blur(24px); }
@@ -134,7 +134,7 @@
 .brand-space { position: absolute; inset: 0; z-index: 0; width: 100%; min-height: 100%; pointer-events: none; isolation: isolate; }
 .brand-space::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgb(var(--accent) / .12), transparent 66%); filter: blur(22px); animation: hero-breathe 8s ease-in-out infinite; }
 .hero-logo-stage { position: absolute; inset: -8% -4%; display: grid; place-items: center; animation: logo-float 7s ease-in-out infinite; }
-.hero-logo-stage img { width: min(92vw, 1120px); opacity: .13; filter: brightness(0) saturate(100%) invert(15%) sepia(65%) saturate(3200%) hue-rotate(322deg) brightness(82%) contrast(122%); transform: rotate(-5deg); }
+.hero-logo-mark { display: block; width: min(92vw, 1120px); height: min(46vw, 520px); background: rgb(var(--accent)); opacity: .13; -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: contain; mask-size: contain; transform: rotate(-5deg); }
 .hero-orbit { position: absolute; border: 1px solid rgb(var(--accent) / .24); border-radius: 50%; transform: rotate(-18deg); }
 .hero-orbit-one { inset: 8% 5% 12% 5%; animation: orbit-spin 24s linear infinite; }
 .hero-orbit-two { inset: 18% -2% 2% 16%; border-color: rgb(var(--secondary) / .25); animation: orbit-spin 31s linear reverse infinite; }
@@ -156,7 +156,7 @@
   .hero-title { font-size: clamp(2.25rem, 11vw, 3.8rem); }
   .brand-space { width: 100%; aspect-ratio: auto; }
   .brand-watermark { bottom: 48px; width: 100%; }
-  .brand-logo { width: 64px; }
+  .brand-logo-mark { width: 64px; height: 30px; }
   .brand-wordmark { font-size: .64rem; letter-spacing: .1em; }
 }
 @layer components {
