@@ -18,12 +18,8 @@ export default function WelcomePage() {
             <p className="mt-5 text-xs leading-relaxed text-muted">تصفح كضيف، أو سجّل الدخول لحفظ تقدمك.</p>
           </div>
           <div className="brand-space" aria-hidden="true">
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
             <div className="hero-logo-stage">
               <img src={`${import.meta.env.BASE_URL}brand/med26-charcoal.png`} alt="" draggable={false} />
-              <span className="hero-logo-line" />
-              <span className="hero-logo-caption">A QUIET SYSTEM FOR DEEPER LEARNING</span>
             </div>
           </div>
         </div>
