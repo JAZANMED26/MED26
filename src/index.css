@@ -4,17 +4,17 @@
 
 /* MED26: charcoal / burgundy cinematic identity. */
 :root {
-  --bg: 15 15 17;
-  --surface: 25 24 27;
-  --fg: 242 238 237;
-  --muted: 166 157 159;
-  --border: 62 50 54;
+  --bg: 224 221 218;
+  --surface: 239 236 233;
+  --fg: 48 41 43;
+  --muted: 105 94 97;
+  --border: 194 184 184;
   --accent: 126 32 50;
   --accent-fg: 255 243 245;
-  --gold: 166 61 76;
-  --secondary: 74 37 48;
+  --gold: 145 47 64;
+  --secondary: 71 47 54;
   --accent-end: 172 45 65;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 :root.dark {
