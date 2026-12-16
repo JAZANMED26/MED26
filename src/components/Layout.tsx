@@ -80,9 +80,6 @@ export default function Layout() {
               style={{ WebkitMaskImage: `url(${brandLogo})`, maskImage: `url(${brandLogo})` }}
             />
             <span className="brand-wordmark">MED26</span>
-            <span className="hidden text-sm text-muted sm:inline">
-              التعليم الطبي
-            </span>
           </Link>
           <div className="flex items-center gap-2">
             <nav
