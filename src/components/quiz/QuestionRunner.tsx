@@ -118,28 +118,25 @@ export default function QuestionRunner({
   const restart = () => resetStudy();
 
   const choose = async (i: number) => {
-    if (!current || fb || (lockPrior && prior) || writeLock.current) return;
-    writeLock.current = true;
+    if (!current || fb || (lockPrior && prior) || pendingAnswers[current.id] !== undefined) return;
     const questionId = current.id;
     const version = sessionVersion.current;
     setPendingAnswers((answers) => ({ ...answers, [questionId]: i }));
-    try {
-      const result = await act.run(() => learning.submit(questionId, i));
-      if (result && version === sessionVersion.current) {
-        setFeedback((f) => ({ ...f, [questionId]: { selected: i, result } }));
-        setPendingAnswers((answers) => {
-          const next = { ...answers };
-          delete next[questionId];
-          return next;
-        });
-      } else if (!result) {
-        setPendingAnswers((answers) => {
-          const next = { ...answers };
-          delete next[questionId];
-          return next;
-        });
-      }
-    } finally { writeLock.current = false; }
+    const result = await act.run(() => learning.submit(questionId, i));
+    if (result && version === sessionVersion.current) {
+      setFeedback((f) => ({ ...f, [questionId]: { selected: i, result } }));
+      setPendingAnswers((answers) => {
+        const next = { ...answers };
+        delete next[questionId];
+        return next;
+      });
+    } else if (!result) {
+      setPendingAnswers((answers) => {
+        const next = { ...answers };
+        delete next[questionId];
+        return next;
+      });
+    }
   };
 
   const finished = index >= questions.length;
@@ -223,7 +220,7 @@ export default function QuestionRunner({
               finally { writeLock.current = false; }
             }}
             onChoose={choose}
-            disabled={act.busy}
+            disabled={pendingAnswers[current.id] !== undefined}
             allowAiExplain
           />
 
@@ -245,7 +242,7 @@ export default function QuestionRunner({
         </div>
         <QuestionGrid
           current={index}
-          onSelect={(next) => { if (!writeLock.current) setIndex(next); }}
+          onSelect={(next) => setIndex(next)}
           items={questions.map((question) => {
             const answer = lockPrior ? learning.answers.get(question.id) : feedback[question.id]?.result;
             return {
