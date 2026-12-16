@@ -123,7 +123,7 @@
 }
 .landing { overflow: clip; }
 .hero-title { max-width: 760px; font-size: clamp(2.4rem, 5vw, 5.4rem); line-height: 1.28; letter-spacing: -.045em; text-wrap: balance; }
-.brand-logo { display: block; width: 82px; height: auto; opacity: .94; filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(2220%) hue-rotate(317deg) brightness(82%) contrast(96%) drop-shadow(0 8px 14px rgb(var(--accent) / .18)); animation: header-logo-float 5.5s ease-in-out infinite; }
+.brand-logo { display: block; width: 82px; height: auto; opacity: .98; filter: brightness(0) saturate(100%) invert(17%) sepia(48%) saturate(2600%) hue-rotate(319deg) brightness(94%) contrast(108%) drop-shadow(0 8px 14px rgb(var(--accent) / .2)); animation: header-logo-float 5.5s ease-in-out infinite; }
 .brand-wordmark { color: rgb(var(--accent)); font-size: .78rem; font-weight: 900; letter-spacing: .16em; text-shadow: 0 0 18px rgb(var(--accent) / .22); animation: header-logo-float 5.5s ease-in-out -1.5s infinite; }
 .brand-backdrop { overflow: hidden; z-index: 0; }
   .brand-light { position: absolute; width: 75%; height: 75%; inset-inline-end: -12%; top: -2%; background: radial-gradient(ellipse, rgb(var(--accent) / .13), transparent 68%); filter: blur(24px); }
