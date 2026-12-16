@@ -22,17 +22,11 @@ export default function WelcomePage() {
           <div className="brand-space" aria-hidden="true">
             <div className="hero-orbit hero-orbit-one" />
             <div className="hero-orbit hero-orbit-two" />
-            <div className="hero-device">
-              <div className="hero-device-top"><span /> <span /> <span /></div>
-              <div className="hero-device-brand">MED<span>26</span></div>
-              <div className="hero-device-line" />
-              <div className="hero-device-grid">
-                <span /><span /><span /><span />
-              </div>
-              <div className="hero-device-caption">FOCUS · PRACTICE · MASTER</div>
+            <div className="hero-logo-stage">
+              <img src={`${import.meta.env.BASE_URL}brand/med26-charcoal.png`} alt="" draggable={false} />
+              <span className="hero-logo-line" />
+              <span className="hero-logo-caption">A QUIET SYSTEM FOR DEEPER LEARNING</span>
             </div>
-            <div className="hero-float hero-float-one"><b>01</b><span>المواد</span></div>
-            <div className="hero-float hero-float-two"><b>96%</b><span>تقدمك اليوم</span></div>
           </div>
         </div>
       </div>
