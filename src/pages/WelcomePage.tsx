@@ -27,7 +27,7 @@ export default function WelcomePage() {
           { icon: 'book' as const, title: 'ادرس بإيقاعك', text: 'أسئلة وشروح واضحة، خطوة بخطوة.' },
           { icon: 'pulse' as const, title: 'اختبر فهمك', text: 'تجربة امتحان مركّزة لمراجعة معرفتك.' },
           { icon: 'layers' as const, title: 'تعمّق بثقة', text: 'ارجع للمحفوظات وراجع ما يحتاج اهتمامك.' },
-        ].map((item) => <div key={item.title} className="flex items-start gap-4"><span className="icon-tile"><MedicalIcon kind={item.icon} /></span><div><h2 className="text-sm font-semibold">{item.title}</h2><p className="mt-2 text-xs leading-relaxed text-muted">{item.text}</p></div></div>)}
+        ].map((item, index) => <div key={item.title} className="feature-reveal flex items-start gap-4" style={{ animationDelay: `${index * 120 + 240}ms` }}><span className="icon-tile"><MedicalIcon kind={item.icon} /></span><div><h2 className="text-sm font-semibold">{item.title}</h2><p className="mt-2 text-xs leading-relaxed text-muted">{item.text}</p></div></div>)}
       </div>
     </section>
   );

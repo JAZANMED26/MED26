@@ -38,6 +38,8 @@
   body {
     min-height: 100vh;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
   }
   :focus-visible {
     outline: 2px solid rgb(var(--accent));
@@ -57,7 +59,7 @@
 }
 
 @layer base {
-  body { background-image: radial-gradient(ellipse at 80% 0%, rgb(var(--accent) / .045), transparent 48%); }
+  body { background-image: radial-gradient(ellipse at 80% 0%, rgb(var(--accent) / .08), transparent 48%); }
   ::selection { background: rgb(var(--accent) / .25); }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   button:not(:disabled):active, a:active { transform: translateY(1px); }
@@ -71,6 +73,34 @@
   .medical-copy { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-align: start; overflow-wrap: anywhere; line-height: 1.85; letter-spacing: .005em; }
   .question-surface { max-width: 800px; margin-inline: auto; padding: clamp(20px, 4vw, 40px); border: 1px solid rgb(var(--border)); border-radius: 24px; background: rgb(var(--surface)); box-shadow: 0 16px 64px #00000008; }
   .explanation-panel { border-inline-start: 3px solid rgb(var(--accent)); background: rgb(var(--accent) / .045); }
+}
+
+.site-ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient-orb { position: absolute; width: min(44vw, 560px); aspect-ratio: 1; border-radius: 999px; filter: blur(72px); opacity: .16; animation: ambient-float 18s ease-in-out infinite alternate; }
+.ambient-orb-one { inset-inline-end: -12vw; top: 7vh; background: rgb(var(--accent)); }
+.ambient-orb-two { inset-inline-start: -18vw; top: 48vh; background: rgb(var(--secondary)); animation-delay: -7s; animation-duration: 23s; }
+.ambient-grid { position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgb(var(--border) / .12) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--border) / .12) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, black, transparent 70%); }
+.site-header { box-shadow: 0 12px 45px rgb(var(--fg) / .05), inset 0 -1px 0 rgb(255 255 255 / .08); }
+.site-footer { position: relative; z-index: 1; background: linear-gradient(180deg, transparent, rgb(var(--surface) / .3)); }
+.page-transition { animation: page-enter .65s cubic-bezier(.22, 1, .36, 1) both; }
+.feature-reveal { opacity: 0; animation: feature-enter .8s cubic-bezier(.22, 1, .36, 1) both; }
+
+@keyframes ambient-float { from { transform: translate3d(-3%, -2%, 0) scale(.95); } to { transform: translate3d(4%, 5%, 0) scale(1.08); } }
+@keyframes page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes feature-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card { position: relative; isolation: isolate; overflow: hidden; transform: translateZ(0); }
+  .interactive-card::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: linear-gradient(115deg, transparent 20%, rgb(255 255 255 / .28) 42%, transparent 58%); transform: translateX(-130%); transition: transform .8s ease; pointer-events: none; }
+  .interactive-card:hover { transform: translateY(-8px) rotateX(1deg) rotateY(-1deg); border-color: rgb(var(--accent) / .58); box-shadow: 0 24px 60px rgb(var(--accent) / .14), inset 0 1px 0 rgb(255 255 255 / .5); }
+  .interactive-card:hover::before { transform: translateX(130%); }
+  .interactive-card:hover .icon-tile { transform: translateY(-3px) rotate(-4deg) scale(1.06); box-shadow: 0 10px 22px rgb(var(--accent) / .15); }
+  .interactive-card .icon-tile { transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .page-transition, .feature-reveal { animation: none; opacity: 1; }
+  .interactive-card:hover { transform: none; }
 }
 .landing { overflow: clip; }
 .hero-title { font-size: clamp(2rem, 3.3vw, 3.1rem); line-height: 1.7; letter-spacing: -.025em; }

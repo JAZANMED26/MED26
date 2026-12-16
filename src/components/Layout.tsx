@@ -55,13 +55,18 @@ export default function Layout() {
   if (!backend.error && needsModuleChoice) return <Navigate to="/modules" replace state={{ from: pathname + search }} />;
   return (
     <div className="flex min-h-screen flex-col">
+      <div className="site-ambient" aria-hidden="true">
+        <span className="ambient-orb ambient-orb-one" />
+        <span className="ambient-orb ambient-orb-two" />
+        <span className="ambient-grid" />
+      </div>
       <a
         href="#main-content"
         className="fixed start-4 top-2 z-50 -translate-y-24 rounded-xl bg-accent px-4 py-3 text-accent-fg focus:translate-y-0"
       >
         تخطي إلى المحتوى
       </a>
-      <header className="sticky top-0 z-20 border-b border-border/70 bg-bg/80 backdrop-blur-md">
+      <header className="site-header sticky top-0 z-20 border-b border-border/70 bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -129,11 +134,13 @@ export default function Layout() {
             <Link to="/entry" className="underline">تسجيل الخروج</Link>
           </Notice>
         ) : (
-          <Outlet key={user?.id ?? "guest"} />
+          <div className="page-transition" key={pathname}>
+            <Outlet key={user?.id ?? "guest"} />
+          </div>
         )}
       </main>
 
-      <footer className="border-t border-border/70 py-6 text-center text-xs text-muted">
+      <footer className="site-footer border-t border-border/70 py-6 text-center text-xs text-muted">
         <span dir="rtl">© ميد٢٦</span>
         <span className="mx-3 text-border">/</span>
         <span>مساحتك للتعلّم الطبي</span>

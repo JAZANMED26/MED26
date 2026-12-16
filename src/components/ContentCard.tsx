@@ -35,7 +35,7 @@ export default function ContentCard({ title, meta, description, to, index = 0, c
     </>
   );
 
-  const classes = 'group flex min-w-0 flex-col rounded-2xl glass-panel p-6 shadow-sm animate-fade-up transition duration-300';
+  const classes = 'interactive-card group flex min-w-0 flex-col rounded-2xl glass-panel p-6 shadow-sm animate-fade-up transition duration-500';
 
   if (to) {
     return (
