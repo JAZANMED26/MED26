@@ -47,6 +47,7 @@ export default function QuestionRunner({
 }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Record<string, Feedback>>({});
+  const [pendingAnswers, setPendingAnswers] = useState<Record<string, number>>({});
   // A fresh session ignores earlier answers: they are shown as history, not as locked answers.
   const [fresh, setFresh] = useState(freshStart);
   const writeLock = useRef(false);
@@ -57,6 +58,7 @@ export default function QuestionRunner({
   const resetStudy = () => {
     sessionVersion.current += 1;
     setFeedback({});
+    setPendingAnswers({});
     setFresh(true);
     setIndex(0);
     act.setError(null);
@@ -111,7 +113,7 @@ export default function QuestionRunner({
 
   const answeredCount = questions.filter((q) => lockPrior ? learning.answers.has(q.id) : Boolean(feedback[q.id])).length;
   const fb = current ? feedback[current.id] : undefined;
-  const selected = fb?.selected ?? (lockPrior ? prior?.selected : null) ?? null;
+  const selected = fb?.selected ?? pendingAnswers[current?.id ?? ''] ?? (lockPrior ? prior?.selected : null) ?? null;
 
   const restart = () => resetStudy();
 
@@ -120,10 +122,23 @@ export default function QuestionRunner({
     writeLock.current = true;
     const questionId = current.id;
     const version = sessionVersion.current;
+    setPendingAnswers((answers) => ({ ...answers, [questionId]: i }));
     try {
       const result = await act.run(() => learning.submit(questionId, i));
-      if (result && version === sessionVersion.current)
+      if (result && version === sessionVersion.current) {
         setFeedback((f) => ({ ...f, [questionId]: { selected: i, result } }));
+        setPendingAnswers((answers) => {
+          const next = { ...answers };
+          delete next[questionId];
+          return next;
+        });
+      } else if (!result) {
+        setPendingAnswers((answers) => {
+          const next = { ...answers };
+          delete next[questionId];
+          return next;
+        });
+      }
     } finally { writeLock.current = false; }
   };
 
