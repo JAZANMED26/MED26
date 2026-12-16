@@ -71,15 +71,16 @@ export default function Layout() {
           <Link
             to="/"
             className="flex items-center gap-3"
-            aria-label="ميد٢٦ — الصفحة الرئيسية"
+            aria-label="MED26 — الصفحة الرئيسية"
           >
             <img
               src={brandLogo}
-              alt="ميد٢٦ — Jazan University"
+              alt="MED26 — Jazan University"
               width="1850"
               height="850"
               className="brand-logo"
             />
+            <span className="brand-wordmark">MED26</span>
             <span className="hidden text-sm text-muted sm:inline">
               التعليم الطبي
             </span>
@@ -117,6 +118,13 @@ export default function Layout() {
         tabIndex={-1}
         className={`mx-auto w-full flex-1 px-4 py-8 outline-none sm:px-6 sm:py-12 lg:px-8 ${isQuiz ? "max-w-7xl" : "max-w-6xl"}`}
       >
+        <img
+          src={brandLogo}
+          alt=""
+          aria-hidden="true"
+          className="global-watermark"
+          draggable={false}
+        />
         {backend.error ? (
           <Notice tone="error">{backend.error}</Notice>
         ) : sessionError && !isAuthPage ? (
@@ -141,7 +149,7 @@ export default function Layout() {
       </main>
 
       <footer className="site-footer border-t border-border/70 py-6 text-center text-xs text-muted">
-        <span dir="rtl">© ميد٢٦</span>
+        <span dir="rtl">© MED26</span>
         <span className="mx-3 text-border">/</span>
         <span>مساحتك للتعلّم الطبي</span>
       </footer>

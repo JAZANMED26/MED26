@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ميد٢٦: charcoal / burgundy cinematic identity. */
+/* MED26: charcoal / burgundy cinematic identity. */
 :root {
   --bg: 15 15 17;
   --surface: 25 24 27;
@@ -87,14 +87,10 @@
 .site-header nav a:hover::after, .site-header nav a[aria-current="page"]::after { transform: scaleX(1); }
 .site-footer { position: relative; z-index: 1; background: linear-gradient(180deg, transparent, rgb(var(--surface) / .3)); }
 .page-transition { position: relative; animation: cinematic-page-in 1.25s cubic-bezier(.16, 1, .3, 1) both; }
-.page-transition::before { content: ""; position: absolute; inset: -2rem -3rem auto; height: 1px; z-index: 5; background: linear-gradient(90deg, transparent, rgb(var(--accent) / .8), transparent); transform-origin: center; animation: cinematic-sweep 1.1s cubic-bezier(.16, 1, .3, 1) both; pointer-events: none; }
-.page-transition::after { content: ""; position: fixed; inset: 0; z-index: 40; background: linear-gradient(110deg, rgb(var(--accent) / .18), rgb(var(--bg) / .92) 42%, rgb(var(--secondary) / .12)); transform-origin: 100% 50%; animation: cinematic-curtain 1.25s cubic-bezier(.76, 0, .24, 1) both; pointer-events: none; }
 .feature-reveal { opacity: 0; animation: feature-enter .8s cubic-bezier(.22, 1, .36, 1) both; }
 
 @keyframes ambient-float { from { transform: translate3d(-3%, -2%, 0) scale(.95); } to { transform: translate3d(4%, 5%, 0) scale(1.08); } }
 @keyframes cinematic-page-in { from { opacity: 0; clip-path: inset(8% 0 0); transform: translateY(28px) scale(.985); } 55% { opacity: 1; } to { opacity: 1; clip-path: inset(0); transform: translateY(0) scale(1); } }
-@keyframes cinematic-sweep { from { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } to { opacity: 0; transform: scaleX(1); } }
-@keyframes cinematic-curtain { 0% { opacity: 1; clip-path: inset(0 0 0 0); } 42% { opacity: 1; clip-path: inset(0 0 0 0); } 100% { opacity: 0; clip-path: inset(0 100% 0 0); } }
 @keyframes feature-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (hover: hover) and (pointer: fine) {
@@ -123,7 +119,8 @@
 }
 .landing { overflow: clip; }
 .hero-title { max-width: 760px; font-size: clamp(2.4rem, 5vw, 5.4rem); line-height: 1.28; letter-spacing: -.045em; text-wrap: balance; }
-.brand-logo { display: block; width: 76px; height: auto; opacity: .9; filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(2220%) hue-rotate(317deg) brightness(82%) contrast(96%) drop-shadow(0 8px 14px rgb(var(--accent) / .18)); animation: header-logo-float 5.5s ease-in-out infinite; }
+.brand-logo { display: block; width: 82px; height: auto; opacity: .94; filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(2220%) hue-rotate(317deg) brightness(82%) contrast(96%) drop-shadow(0 8px 14px rgb(var(--accent) / .18)); animation: header-logo-float 5.5s ease-in-out infinite; }
+.brand-wordmark { color: rgb(var(--accent)); font-size: .78rem; font-weight: 900; letter-spacing: .16em; text-shadow: 0 0 18px rgb(var(--accent) / .22); animation: header-logo-float 5.5s ease-in-out -1.5s infinite; }
 .brand-backdrop { overflow: hidden; z-index: 0; }
   .brand-light { position: absolute; width: 75%; height: 75%; inset-inline-end: -12%; top: -2%; background: radial-gradient(ellipse, rgb(var(--accent) / .13), transparent 68%); filter: blur(24px); }
   .brand-watermark { position: absolute; width: 50%; max-width: none; height: auto; inset-inline-end: 0; top: 19%; opacity: .3; filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(2220%) hue-rotate(317deg) brightness(82%) contrast(96%) drop-shadow(0 12px 35px rgb(var(--accent) / .14)); }
@@ -156,6 +153,7 @@
   .brand-space { width: 100%; aspect-ratio: 1 / .88; }
   .brand-watermark { bottom: 48px; width: 100%; }
   .brand-logo { width: 64px; }
+  .brand-wordmark { font-size: .64rem; letter-spacing: .1em; }
 }
 @layer components {
   .glass-panel { @apply border border-border/80 bg-surface/90 shadow-glass; }
