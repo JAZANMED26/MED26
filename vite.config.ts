@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     base: base.endsWith("/") ? base : `${base}/`,
+    server: {
+      host: "0.0.0.0",
+      allowedHosts: [".manus.computer"],
+    },
     // Expose only this non-secret deployment context; never inline the environment.
     define: {
       "import.meta.env.VITE_DEPLOY_CONTEXT": JSON.stringify(
