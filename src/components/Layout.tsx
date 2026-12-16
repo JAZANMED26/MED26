@@ -1,7 +1,6 @@
 import { backend } from "../lib/supabase";
 import { LoadingBlock, Notice } from "./admin/ui";
 import { Link, NavLink, Outlet, Navigate, useLocation } from "react-router-dom";
-import ThemeToggle from "./ThemeToggle";
 import { useAcademicContext, useAuth } from "../lib/auth";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -104,7 +103,6 @@ export default function Layout() {
                 الدخول
               </NavLink>
             </nav>
-            <ThemeToggle />
           </div>
         </div>
       </header>

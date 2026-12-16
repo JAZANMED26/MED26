@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MED26 — بوابة التعليم والتدريبات الطبية" />
+    <meta name="description" content="MED26" />
     <meta name="application-name" content="MED26" />
     <meta name="theme-color" content="#1A1E22" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
-    <title>MED26 — بوابة التعليم الطبي</title>
+    <title>MED26</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,6 +22,18 @@
           var dark = t ? t === 'dark' : true;
           if (dark) document.documentElement.classList.add('dark');
         } catch (e) {}
+      })();
+    </script>
+    <script>
+      // GitHub Pages serves 404.html for direct SPA paths. Convert those paths
+      // to HashRouter URLs so /MED26/admin/usage also works without a #.
+      (function () {
+        var base = '/MED26/';
+        var path = window.location.pathname;
+        if (path.indexOf(base) === 0 && path !== base && !window.location.hash) {
+          var route = path.slice(base.length - 1) || '/';
+          window.location.replace(base + '#' + route + window.location.search);
+        }
       })();
     </script>
   </head>
