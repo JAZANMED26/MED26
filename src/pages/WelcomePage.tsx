@@ -19,7 +19,21 @@ export default function WelcomePage() {
             </div>
             <p className="mt-5 text-xs leading-relaxed text-muted">تصفح كضيف، أو سجّل الدخول لحفظ تقدمك.</p>
           </div>
-          <div className="brand-space" aria-hidden="true" />
+          <div className="brand-space" aria-hidden="true">
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-device">
+              <div className="hero-device-top"><span /> <span /> <span /></div>
+              <div className="hero-device-brand">MED<span>26</span></div>
+              <div className="hero-device-line" />
+              <div className="hero-device-grid">
+                <span /><span /><span /><span />
+              </div>
+              <div className="hero-device-caption">FOCUS · PRACTICE · MASTER</div>
+            </div>
+            <div className="hero-float hero-float-one"><b>01</b><span>المواد</span></div>
+            <div className="hero-float hero-float-two"><b>96%</b><span>تقدمك اليوم</span></div>
+          </div>
         </div>
       </div>
       <div className="relative z-10 grid gap-6 border-t border-border py-8 sm:grid-cols-3 sm:gap-8">
