@@ -233,12 +233,12 @@ export default function QuestionRunner({
           >
             <ActionButton
               variant="secondary"
-              disabled={index === 0 || act.busy}
+              disabled={index === 0}
               onClick={() => setIndex(index - 1)}
             >
               السابق
             </ActionButton>
-            <ActionButton variant="primary" disabled={act.busy} onClick={() => setIndex(index + 1)}>
+            <ActionButton variant="primary" onClick={() => setIndex(index + 1)}>
               {index === questions.length - 1 ? "إنهاء" : "التالي"}
             </ActionButton>
           </nav>
