@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
   const base = env.VITE_BASE || "/";
   // Routing and OAuth require an absolute deployment path, not a relative asset base.
   if (!base.startsWith("/") || base.startsWith("//") || /[?#\\]/.test(base)) {
-    throw new Error("VITE_BASE must be an absolute URL path, e.g. /MED26/.");
+    throw new Error("VITE_BASE must be an absolute URL path, e.g. /.");
   }
   return {
     plugins: [react()],

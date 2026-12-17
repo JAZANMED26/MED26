@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
     await Promise.all(names.filter((name) =>
       (name.startsWith(PREFIX) && name !== CACHE) ||
       // Remove the legacy cache that could contain private API responses.
-      (BASE.pathname === "/MED26/" && name === "med26-shell-v1"),
+      (BASE.pathname === "/" && name === "med26-shell-v1"),
     ).map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
