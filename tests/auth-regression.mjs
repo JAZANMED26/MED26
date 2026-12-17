@@ -201,6 +201,8 @@ function page(relative, authValue, { path = '/subjects', search = '', state = nu
     '../components/admin/ui': { Notice: 'Notice', LoadingBlock: 'LoadingBlock' },
     './admin/ui': { Notice: 'Notice', LoadingBlock: 'LoadingBlock' },
     './ThemeToggle': { default: 'ThemeToggle' },
+    './SmartAssistant': { default: 'SmartAssistant' },
+    './IntroCurtain': { default: 'IntroCurtain' },
     '../components/PageHeader': { default: 'PageHeader' },
     '../components/EmptyState': { default: 'EmptyState' },
   };
