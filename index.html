@@ -28,7 +28,8 @@
       // GitHub Pages serves 404.html for direct SPA paths. Convert those paths
       // to HashRouter URLs so /MED26/admin/usage also works without a #.
       (function () {
-        var base = '/';
+        // Deployed under /MED26/ on GitHub Pages; local preview is served from /.
+        var base = window.location.pathname.indexOf('/MED26/') === 0 ? '/MED26/' : '/';
         var path = window.location.pathname;
         if (path.indexOf(base) === 0 && path !== base && !window.location.hash) {
           var route = path.slice(base.length - 1) || '/';
