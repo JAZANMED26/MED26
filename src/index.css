@@ -238,7 +238,6 @@ html.reduced-effects .ambient-orb, html.reduced-effects .page-transition, html.r
   background: rgb(139 35 55 / 0.14);
   -webkit-mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
   mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
-  animation: site-watermark-float 16s ease-in-out infinite alternate;
 }
 /* Drifting space dust behind the logo. */
 .site-watermark::after {
@@ -256,14 +255,10 @@ html.reduced-effects .ambient-orb, html.reduced-effects .page-transition, html.r
   background-size: 420px 420px, 360px 360px, 520px 520px, 300px 300px, 460px 460px, 380px 380px, 340px 340px;
   animation: site-dust-drift 60s linear infinite;
 }
-@keyframes site-watermark-float {
-  from { transform: translate3d(0, -14px, 0) rotate(-0.6deg) scale(1); }
-  to { transform: translate3d(0, 14px, 0) rotate(0.6deg) scale(1.02); }
-}
 @keyframes site-dust-drift {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-120px, -80px, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-watermark::before, .site-watermark::after { animation: none; }
+  .site-watermark::after { animation: none; }
 }
