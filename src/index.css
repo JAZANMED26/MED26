@@ -238,4 +238,32 @@ html.reduced-effects .ambient-orb, html.reduced-effects .page-transition, html.r
   background: rgb(139 35 55 / 0.45);
   -webkit-mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
   mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
+  animation: site-watermark-float 16s ease-in-out infinite alternate;
+}
+/* Drifting space dust behind the logo. */
+.site-watermark::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgb(243 238 238 / .55), transparent),
+    radial-gradient(1px 1px at 38% 71%, rgb(243 238 238 / .45), transparent),
+    radial-gradient(1.5px 1.5px at 64% 18%, rgb(212 70 95 / .6), transparent),
+    radial-gradient(1px 1px at 82% 58%, rgb(243 238 238 / .4), transparent),
+    radial-gradient(1.2px 1.2px at 27% 88%, rgb(212 70 95 / .5), transparent),
+    radial-gradient(1px 1px at 91% 12%, rgb(243 238 238 / .45), transparent),
+    radial-gradient(1.4px 1.4px at 55% 44%, rgb(243 238 238 / .35), transparent);
+  background-size: 420px 420px, 360px 360px, 520px 520px, 300px 300px, 460px 460px, 380px 380px, 340px 340px;
+  animation: site-dust-drift 60s linear infinite;
+}
+@keyframes site-watermark-float {
+  from { transform: translate3d(0, -14px, 0) rotate(-0.6deg) scale(1); }
+  to { transform: translate3d(0, 14px, 0) rotate(0.6deg) scale(1.02); }
+}
+@keyframes site-dust-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-120px, -80px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-watermark::before, .site-watermark::after { animation: none; }
 }
