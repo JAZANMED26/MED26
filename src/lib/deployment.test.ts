@@ -110,7 +110,7 @@ test("production CORS ignores preview configuration and preserves exact existing
     previewOrigins: `https://${host}`,
   });
   assert.ok(policy.valid);
-  assert.equal(policy.origins.length, 2);
+  assert.equal(policy.origins.length, 3);
   assert.ok(!policy.origins.includes(`https://${host}`));
 });
 test("staging CORS requires separate project identity and explicit exact HTTPS preview origins", () => {

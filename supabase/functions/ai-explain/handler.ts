@@ -2,7 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.118.0';
 import { boundedProviderJson, clearModelCache, discoverModels, finalText, generationConfig,
   providerDiagnostic, ProviderError } from './provider.ts';
 
-const allowedOrigins = new Set(['https://oopoiu0987-cmd.github.io', 'https://poetic-daffodil-d1058f.netlify.app']);
+const allowedOrigins = new Set(['https://oopoiu0987-cmd.github.io', 'https://jazanmed26.github.io', 'https://poetic-daffodil-d1058f.netlify.app']);
 const modes = new Set(['explain_correct', 'why_choices', 'hint', 'simplify']);
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 export function questionContext(raw: unknown) {

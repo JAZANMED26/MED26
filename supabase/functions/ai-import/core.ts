@@ -251,7 +251,7 @@ export function retryCountdown(code: string, seconds: number) {
 export function importCorsPolicy(config: {
   mode?: string; supabaseUrl?: string; stagingRef?: string; productionRef?: string; previewOrigins?: string;
 }): { valid: boolean; origins: string[] } {
-  const production = ['https://oopoiu0987-cmd.github.io', 'https://poetic-daffodil-d1058f.netlify.app'];
+  const production = ['https://oopoiu0987-cmd.github.io', 'https://jazanmed26.github.io', 'https://poetic-daffodil-d1058f.netlify.app'];
   if (!config.mode || config.mode === 'production') return { valid: true, origins: production };
   const denied = { valid: false, origins: [] as string[] };
   if (config.mode !== 'staging' || !config.stagingRef || !config.productionRef ||

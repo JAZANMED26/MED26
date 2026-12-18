@@ -150,6 +150,7 @@ Deno.test(
     try {
       for (const origin of [
         'https://oopoiu0987-cmd.github.io',
+        'https://jazanmed26.github.io',
         'https://poetic-daffodil-d1058f.netlify.app',
         'https://deploy-preview-3--poetic-daffodil-d1058f.netlify.app',
       ]) {
