@@ -63,6 +63,7 @@ export default function CinematicIntro() {
   const [heroShown, setHeroShown] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const skipRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (!visible) return;
@@ -122,6 +123,12 @@ export default function CinematicIntro() {
     let frame = 0;
     let cancelled = false;
     const clock = new THREE.Clock();
+    // Skip jumps the animation forward to the finished gateway, staying on this new entry.
+    let skipRequested = false;
+    let timeOffset = 0;
+    skipRef.current = () => {
+      skipRequested = true;
+    };
     let px = 0;
     let py = 0;
     const onPointer = (e: PointerEvent) => {
@@ -221,7 +228,12 @@ export default function CinematicIntro() {
 
     function loop() {
       if (cancelled) return;
-      const t = clock.getElapsedTime();
+      const raw = clock.getElapsedTime();
+      if (skipRequested) {
+        timeOffset = Math.max(timeOffset, HERO_SHOW_AT + 1.5 - raw);
+        skipRequested = false;
+      }
+      const t = raw + timeOffset;
       if (particles) updateParticles(t, particles);
 
       const merge = clamp01((t - MERGE_START) / (MERGE_END - MERGE_START));
@@ -276,6 +288,11 @@ export default function CinematicIntro() {
     }, 900);
   };
 
+  const skip = () => {
+    skipRef.current?.();
+    setHeroShown(true);
+  };
+
   if (!visible) return null;
 
   return (
@@ -297,7 +314,7 @@ export default function CinematicIntro() {
         </div>
       </section>
 
-      <button type="button" className="cine-gateway-skip" onClick={dismiss}>
+      <button type="button" className="cine-gateway-skip" onClick={skip}>
         تخطي المدخل
       </button>
     </div>
