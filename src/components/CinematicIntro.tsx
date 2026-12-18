@@ -28,7 +28,6 @@ const MERGE_START = 4.2;
 const MERGE_END = 5.0;
 const HERO_AT = 5.3;
 const HERO_SHOW_AT = 5.9;
-const SEEN_KEY = "med26-cinematic-intro-seen";
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1);
@@ -52,13 +51,8 @@ function stageStartFor(x: number, y: number) {
 }
 
 export default function CinematicIntro() {
-  const [visible, setVisible] = useState(() => {
-    try {
-      return sessionStorage.getItem(SEEN_KEY) !== "1";
-    } catch {
-      return true;
-    }
-  });
+  // Shown every time the home page opens (not only once per session).
+  const [visible, setVisible] = useState(true);
   const [heroShown, setHeroShown] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -266,11 +260,6 @@ export default function CinematicIntro() {
   const dismiss = () => {
     setLeaving(true);
     window.setTimeout(() => {
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        /* storage unavailable */
-      }
       setVisible(false);
     }, 900);
   };

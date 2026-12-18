@@ -17,14 +17,6 @@ export default function WelcomePage() {
             </div>
             <p className="mt-5 text-xs leading-relaxed text-muted">تصفح كضيف، أو سجّل الدخول لحفظ تقدمك.</p>
           </div>
-          <div className="brand-space" aria-hidden="true">
-            <div className="hero-logo-stage">
-              <span
-                className="hero-logo-mark"
-                style={{ WebkitMaskImage: `url(${import.meta.env.BASE_URL}brand/med26-charcoal.png)`, maskImage: `url(${import.meta.env.BASE_URL}brand/med26-charcoal.png)` }}
-              />
-            </div>
-          </div>
         </div>
       </div>
       <div className="relative z-10 grid gap-6 border-t border-border py-8 sm:grid-cols-3 sm:gap-8">
