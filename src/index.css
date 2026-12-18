@@ -235,7 +235,7 @@ html.reduced-effects .ambient-orb, html.reduced-effects .page-transition, html.r
   content: "";
   width: 100vw;
   aspect-ratio: 1850 / 850;
-  background: rgb(139 35 55 / 0.45);
+  background: rgb(139 35 55 / 0.14);
   -webkit-mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
   mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
   animation: site-watermark-float 16s ease-in-out infinite alternate;
