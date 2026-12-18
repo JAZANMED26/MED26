@@ -1,0 +1,222 @@
+/* Experimental cinematic trial. All classes are prefixed with cine- so nothing leaks into the site. */
+
+.cine-root {
+  --accent-rgb: 139 35 55;
+  --px: 0;
+  --py: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0a0c;
+  color: #f3eeee;
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  isolation: isolate;
+  animation: cine-fade-from-black 1.6s ease-out both;
+}
+
+/* Slow camera drift on the backdrop (Ken Burns style) plus mouse parallax. */
+.cine-kenburns {
+  position: absolute;
+  inset: -6%;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgb(var(--accent-rgb) / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 85%, rgb(var(--accent-rgb) / 0.18), transparent 70%),
+    linear-gradient(180deg, #151316 0%, #0b0a0c 100%);
+  transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -12px), 0) scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: cine-drift 26s ease-in-out infinite alternate;
+}
+
+/* Breathing red light behind the title. */
+.cine-glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 40%;
+  z-index: -2;
+  width: min(90vw, 900px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.35), transparent 65%);
+  filter: blur(30px);
+  animation: cine-breathe 7s ease-in-out infinite;
+}
+
+.cine-3d {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: cine-fade-in 2.4s ease-out 0.4s both;
+}
+.cine-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cine-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.75) 100%);
+}
+
+/* Film grain: an SVG noise texture that jitters in steps, like projected film. */
+.cine-grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: cine-grain 0.8s steps(4) infinite;
+  mix-blend-mode: overlay;
+}
+
+/* Letterbox bars slide in, like a widescreen frame. */
+.cine-bar {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 3;
+  height: 9vh;
+  background: #000;
+  pointer-events: none;
+}
+.cine-bar-top { top: 0; animation: cine-bar-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; transform-origin: top; }
+.cine-bar-bottom { bottom: 0; animation: cine-bar-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; transform-origin: bottom; }
+
+.cine-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 26px);
+  padding: 12vh 24px;
+  text-align: center;
+}
+
+.cine-kicker {
+  margin: 0;
+  color: rgb(var(--accent-rgb) / 0.95);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  letter-spacing: 0.2em;
+  animation: cine-fade-in 1.4s ease-out 0.6s both;
+}
+
+.cine-mark {
+  margin: 0;
+  font-size: clamp(3.5rem, 13vw, 11rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: rgb(var(--accent-rgb));
+  text-shadow: 0 0 40px rgb(var(--accent-rgb) / 0.55), 0 0 110px rgb(var(--accent-rgb) / 0.3);
+  animation: cine-mark-in 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* Title reveals letter by letter, like a title card. */
+.cine-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.cine-letter {
+  display: inline-block;
+  margin-inline: 0.12em;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(14px);
+  animation: cine-letter-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  animation: cine-fade-in 1.2s ease-out 3s both;
+}
+
+.cine-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 0 26px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.55);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.25);
+  color: #f3eeee;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+.cine-btn:hover,
+.cine-btn:focus-visible {
+  transform: translateY(-3px);
+  background: rgb(var(--accent-rgb) / 0.25);
+  box-shadow: 0 14px 40px rgb(var(--accent-rgb) / 0.4);
+  outline: none;
+}
+.cine-btn-primary {
+  background: rgb(var(--accent-rgb));
+  border-color: rgb(var(--accent-rgb));
+  color: #fff;
+}
+
+.cine-note {
+  margin: 8px 0 0;
+  color: rgb(243 238 238 / 0.55);
+  font-size: 0.75rem;
+  animation: cine-fade-in 1.2s ease-out 3.4s both;
+}
+
+@keyframes cine-fade-from-black { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cine-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cine-drift {
+  from { scale: 1; }
+  to { scale: 1.08; }
+}
+@keyframes cine-breathe {
+  0%, 100% { opacity: 0.7; scale: 1; }
+  50% { opacity: 1; scale: 1.08; }
+}
+@keyframes cine-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes cine-bar-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes cine-mark-in {
+  from { opacity: 0; letter-spacing: 0.4em; filter: blur(12px); }
+  to { opacity: 1; letter-spacing: 0.12em; filter: blur(0); }
+}
+@keyframes cine-letter-in {
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* Respect users who ask for less motion: keep the look, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .cine-root *,
+  .cine-root *::before,
+  .cine-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cine-letter { opacity: 1; filter: none; transform: none; }
+  .cine-grain { display: none; }
+}

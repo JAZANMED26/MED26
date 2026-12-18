@@ -33,11 +33,14 @@ const ReviewHub = lazy(() => import("./pages/ReviewHub"));
 const FlashcardsPage = lazy(() => import("./pages/FlashcardsPage"));
 const SimulatorPage = lazy(() => import("./pages/SimulatorPage"));
 const PlatformAdmin = lazy(() => import("./pages/admin/PlatformAdmin"));
+// Experimental trial, outside the main layout. Remove with src/experimental/.
+const CinematicPage = lazy(() => import("./experimental/cinematic/CinematicPage"));
 
 export default function App() {
   return (
     <Suspense fallback={<LoadingBlock />}>
       <Routes>
+        <Route path="cinematic" element={<CinematicPage />} />
         <Route element={<Layout />}>
           <Route index element={<WelcomePage />} />
           <Route path="auth/callback" element={<AuthCallbackPage/>} />
