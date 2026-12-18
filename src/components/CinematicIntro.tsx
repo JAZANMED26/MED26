@@ -13,6 +13,7 @@ const PLANE_H = WORLD_W * (LOGO_H / LOGO_W);
 const SAMPLE = 3;
 const FLY_TIME = 1.1;
 const DEPTH = 5;
+const SEEN_KEY = "med26-cinematic-intro-seen";
 const WATERMARK_OPACITY = 0.45;
 
 // Build order by region (image-pixel rectangles). Earlier = built first.
@@ -51,14 +52,25 @@ function stageStartFor(x: number, y: number) {
 }
 
 export default function CinematicIntro() {
-  // Shown every time the home page opens (not only once per session).
-  const [visible, setVisible] = useState(true);
+  // Shown once per browser tab session. Reloads and pull-to-refresh do not replay it.
+  const [visible, setVisible] = useState(() => {
+    try {
+      return sessionStorage.getItem(SEEN_KEY) !== "1";
+    } catch {
+      return true;
+    }
+  });
   const [heroShown, setHeroShown] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!visible) return;
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      /* storage unavailable */
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
 
