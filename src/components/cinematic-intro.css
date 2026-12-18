@@ -25,3 +25,6 @@
 @keyframes cine-gateway-grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(0,0)} }
 @keyframes cine-gateway-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .cine-gateway-grain, .cine-gateway-bar { animation: none; } }
+
+/* Still gateway: the home page after the intro has been seen in this session. */
+.cine-gateway-still { position: absolute; inset: 0; background: rgb(139 35 55 / 0.14); -webkit-mask: url("/brand/med26-charcoal.png") center / min(120vw, 1400px) no-repeat; mask: url("/brand/med26-charcoal.png") center / min(120vw, 1400px) no-repeat; pointer-events: none; }

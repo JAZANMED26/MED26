@@ -20,7 +20,6 @@ import LessonPage from "./pages/LessonPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SubjectPage from "./pages/SubjectPage";
 import SubjectsPage from "./pages/SubjectsPage";
-import WelcomePage from "./pages/WelcomePage";
 import BankPage from "./pages/quiz/BankPage";
 import StudyPage from "./pages/quiz/StudyPage";
 import ExamPage from "./pages/quiz/ExamPage";
@@ -42,7 +41,7 @@ export default function App() {
       <Routes>
         <Route path="cinematic" element={<CinematicPage />} />
         <Route element={<Layout />}>
-          <Route index element={<WelcomePage />} />
+          <Route index element={null} />
           <Route path="auth/callback" element={<AuthCallbackPage/>} />
           <Route path="entry" element={<EntryPage />} />
           <Route path="onboarding" element={<OnboardingPage />} />

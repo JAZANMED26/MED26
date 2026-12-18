@@ -52,21 +52,21 @@ function stageStartFor(x: number, y: number) {
 }
 
 export default function CinematicIntro() {
-  // Shown once per browser tab session. Reloads and pull-to-refresh do not replay it.
-  const [visible, setVisible] = useState(() => {
+  // The animation plays once per browser tab session. Reloads and pull-to-refresh show the still gateway.
+  const [seenBefore] = useState(() => {
     try {
-      return sessionStorage.getItem(SEEN_KEY) !== "1";
+      return sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {
-      return true;
+      return false;
     }
   });
-  const [heroShown, setHeroShown] = useState(false);
+  const [heroShown, setHeroShown] = useState(seenBefore);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const skipRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (!visible) return;
+    if (seenBefore) return;
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
     } catch {
@@ -79,8 +79,8 @@ export default function CinematicIntro() {
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     } catch {
-      // No WebGL: skip the intro, the page underneath still works.
-      setVisible(false);
+      // No WebGL: show the finished gateway straight away.
+      setHeroShown(true);
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -279,13 +279,10 @@ export default function CinematicIntro() {
       renderer.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible]);
+  }, [seenBefore]);
 
   const dismiss = () => {
     setLeaving(true);
-    window.setTimeout(() => {
-      setVisible(false);
-    }, 900);
   };
 
   const skip = () => {
@@ -293,14 +290,13 @@ export default function CinematicIntro() {
     setHeroShown(true);
   };
 
-  if (!visible) return null;
-
   return (
-    <div className={`cine-gateway ${leaving ? "is-leaving" : ""}`} role="dialog" aria-label="بوابة قناة التجميعات والتدريبات MED26">
+    <div className={`cine-gateway ${leaving ? "is-leaving" : ""} ${seenBefore ? "is-still" : ""}`} role="dialog" aria-label="بوابة قناة التجميعات والتدريبات MED26">
       <div className="cine-gateway-vignette" aria-hidden="true" />
       <div className="cine-gateway-grain" aria-hidden="true" />
       <div className="cine-gateway-bar cine-gateway-bar-top" aria-hidden="true" />
       <div className="cine-gateway-bar cine-gateway-bar-bottom" aria-hidden="true" />
+      {seenBefore ? <div className="cine-gateway-still" aria-hidden="true" /> : null}
       <canvas ref={canvasRef} className="cine-gateway-canvas" aria-hidden="true" />
 
       <section className={`cine-gateway-hero ${heroShown ? "is-shown" : ""}`}>
@@ -314,9 +310,9 @@ export default function CinematicIntro() {
         </div>
       </section>
 
-      <button type="button" className="cine-gateway-skip" onClick={skip}>
+      {seenBefore ? null : <button type="button" className="cine-gateway-skip" onClick={skip}>
         تخطي المدخل
-      </button>
+      </button>}
     </div>
   );
 }
