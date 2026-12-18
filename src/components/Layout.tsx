@@ -2,7 +2,6 @@ import { backend } from "../lib/supabase";
 import { LoadingBlock, Notice } from "./admin/ui";
 import { Link, NavLink, Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAcademicContext, useAuth } from "../lib/auth";
-import SmartAssistant from "./SmartAssistant";
 import IntroCurtain from "./IntroCurtain";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -151,7 +150,6 @@ export default function Layout() {
         <span className="mx-3 text-border">/</span>
         <span>مساحتك للتعلّم الطبي</span>
       </footer>
-      <SmartAssistant />
       <IntroCurtain />
     </div>
   );
