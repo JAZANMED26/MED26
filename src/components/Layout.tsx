@@ -113,15 +113,6 @@ export default function Layout() {
         tabIndex={-1}
         className={`mx-auto w-full flex-1 px-4 py-8 outline-none sm:px-6 sm:py-12 lg:px-8 ${isQuiz ? "max-w-7xl" : "max-w-6xl"}`}
       >
-        {(isAuthPage || isChoicePage) && (
-          <img
-            src={brandLogo}
-            alt=""
-            aria-hidden="true"
-            className="global-watermark"
-            draggable={false}
-          />
-        )}
         {backend.error ? (
           <Notice tone="error">{backend.error}</Notice>
         ) : sessionError && !isAuthPage ? (
