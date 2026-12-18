@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { backend } from "../lib/supabase";
 import { LoadingBlock, Notice } from "./admin/ui";
 import { Link, NavLink, Outlet, Navigate, useLocation } from "react-router-dom";
 import { useAcademicContext, useAuth } from "../lib/auth";
 import SmartAssistant from "./SmartAssistant";
-import IntroCurtain from "./IntroCurtain";
+const CinematicIntro = lazy(() => import("./CinematicIntro"));
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center rounded-xl px-2.5 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${
@@ -152,7 +153,9 @@ export default function Layout() {
         <span>مساحتك للتعلّم الطبي</span>
       </footer>
       <SmartAssistant />
-      <IntroCurtain />
+      <Suspense fallback={null}>
+        <CinematicIntro />
+      </Suspense>
     </div>
   );
 }
