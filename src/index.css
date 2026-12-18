@@ -227,3 +227,15 @@ html.reduced-effects .ambient-orb, html.reduced-effects .page-transition, html.r
 .image-dialog > [role="dialog"] { width: 98vw; max-width: 96vw; max-height: 98dvh; }
 .medical-copy { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Site-wide logo watermark: fixed behind every page, so the MED26 mark shows on all screens. */
+#root { position: relative; z-index: 1; }
+.site-watermark { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.site-watermark::before {
+  content: "";
+  width: 100vw;
+  aspect-ratio: 1850 / 850;
+  background: rgb(139 35 55 / 0.45);
+  -webkit-mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
+  mask: url("/brand/med26-charcoal.png") center / 100% 100% no-repeat;
+}
