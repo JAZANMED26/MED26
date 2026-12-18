@@ -179,6 +179,45 @@
   animation: cine-fade-in 1.2s ease-out 3.4s both;
 }
 
+/* Logo intro: the MED26 mark is built from tiles that pop in at random times. */
+.cine-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #0b0a0c;
+  animation: cine-fade-in 0.3s ease-out both;
+}
+.cine-intro.is-leaving {
+  animation: cine-fade-out 1s ease-in both;
+}
+.cine-intro-logo {
+  position: relative;
+  width: min(86vw, 1000px);
+  aspect-ratio: 1850 / 850;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 0 30px rgb(var(--accent-rgb) / 0.35));
+}
+.cine-intro-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.cine-intro-tile {
+  background: rgb(var(--accent-rgb));
+  opacity: 0;
+  animation: cine-tile-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cine-tile-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes cine-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
 @keyframes cine-fade-from-black { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cine-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cine-drift {
