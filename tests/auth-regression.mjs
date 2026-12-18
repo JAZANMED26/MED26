@@ -441,15 +441,3 @@ test('ModulesPage waits for auth and missing year returns to setup without losin
   assert.equal(missing.tree.props.state.from, '/dashboard');
 });
 
-test('continue as guest signs out the current account first, and failed logout does not navigate', async () => {
-  let signedOut = 0;
-  const auth = { ...student, signInWithGoogle: async () => {}, signOut: async () => { signedOut++; } };
-  const entry = page('src/pages/EntryPage.tsx', auth, { path: '/entry' });
-  await elements(entry.tree).find(e => e.type === 'button' && text(e).includes('متابعة كضيف')).props.onClick();
-  assert.equal(signedOut, 1); assert.equal(entry.navigation[0].to, '/onboarding');
-  const failure = page('src/pages/EntryPage.tsx', { ...auth, signOut: async () => { throw new Error('offline'); } }, { path: '/entry' });
-  await elements(failure.tree).find(e => e.type === 'button' && text(e).includes('متابعة كضيف')).props.onClick();
-  await failure.hooks.flush();
-  assert.equal(failure.navigation.length, 0);
-  assert.ok(elements(failure.tree).some(e => e.props.role === 'alert'));
-});

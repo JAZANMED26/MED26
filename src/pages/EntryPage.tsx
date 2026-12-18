@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { safeReturnPath } from "../lib/deployment";
 import PageHeader from "../components/PageHeader";
 import { useAuth } from "../lib/auth";
@@ -11,7 +11,6 @@ import { useAuth } from "../lib/auth";
 export default function EntryPage() {
   const { configured, loading, ready, sessionError, retrySession, roleError, user, signInWithGoogle, signOut } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   const [params] = useSearchParams();
   const from = safeReturnPath(
     params.get("next") ?? (location.state as { from?: string } | null)?.from,
@@ -119,51 +118,6 @@ export default function EntryPage() {
           </p>
         )}
 
-        <div
-          className="flex flex-col gap-5 rounded-3xl glass-panel p-6 shadow-sm animate-fade-up sm:flex-row sm:items-center sm:justify-between"
-          style={{ animationDelay: "80ms" }}
-        >
-          <div className="flex items-center gap-4">
-            <div
-              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent/10 text-accent"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path
-                  strokeLinecap="round"
-                  d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"
-                />
-              </svg>
-            </div>
-            <div>
-              <h2 className="font-semibold">الدخول كضيف</h2>
-              <p className="mt-1 text-sm text-muted">
-                تصفح المواد مباشرة دون إنشاء حساب. يُحفظ تقدمك في هذا المتصفح
-                فقط.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            disabled={loading || busy}
-            onClick={() => run(async () => {
-              if (user || sessionError) await signOut();
-              navigate("/onboarding", {
-                state: { from: /^\/admin([/?]|$)/i.test(from) ? "/subjects" : from },
-              });
-            })}
-            className="shrink-0 rounded-full bg-accent px-5 py-2.5 text-center text-sm font-semibold text-accent-fg shadow-lg shadow-accent/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            متابعة كضيف
-          </button>
-        </div>
       </div>
     </div>
   );
